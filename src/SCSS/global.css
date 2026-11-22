@@ -377,6 +377,9 @@ body {
   padding-bottom: 60%;
   transition: 0.5s;
 }
+.cataloge__img img:hover {
+  opacity: 1;
+}
 .cataloge__img img {
   transition: 0.5s;
   border-radius: 10px;
@@ -387,9 +390,6 @@ body {
   -o-object-fit: cover;
      object-fit: cover;
   position: absolute;
-}
-.cataloge__img img:hover {
-  opacity: 1;
 }
 @media (min-width: 990.98px) {
   .cataloge__img img {
@@ -805,6 +805,11 @@ body {
     display: none;
   }
 }
+@media (min-width: 768.98px) {
+  .product__dopinfo-hiden {
+    display: none;
+  }
+}
 .product__dopinfo-hiden {
   color: #626262;
   padding-top: 0.4375rem;
@@ -813,11 +818,6 @@ body {
   flex-wrap: wrap;
   font-size: 0.75rem;
   line-height: 1.1;
-}
-@media (min-width: 768.98px) {
-  .product__dopinfo-hiden {
-    display: none;
-  }
 }
 .product__dopinfo-sizes {
   display: flex;
@@ -871,6 +871,12 @@ body {
 }
 .category__link {
   display: block;
+}
+.category__link:hover {
+  background-color: #384685;
+  color: #FFFFFF;
+}
+.category__link {
   padding: 0.8125rem 1.125rem;
   padding-top: calc(9px + 4 * (100vw - 320px) / (1920 - 320));
   padding-bottom: calc(9px + 4 * (100vw - 320px) / (1920 - 320));
@@ -883,10 +889,6 @@ body {
   color: #384685;
   transition: 0.3s;
   font-size: calc(14px + 4 * (100vw - 320px) / (1920 - 320));
-}
-.category__link:hover {
-  background-color: #384685;
-  color: #FFFFFF;
 }
 
 .action__title {
@@ -1284,12 +1286,14 @@ body {
   border-radius: 5px;
   width: 350px;
   height: 60px;
-  padding: 1.0625rem 1.625rem;
 }
 @media (max-width: 500px) {
   .question__form-name input {
     width: 100%;
   }
+}
+.question__form-name input {
+  padding: 1.0625rem 1.625rem;
 }
 .question__form-name input::-moz-placeholder {
   color: #626262;
@@ -1340,16 +1344,18 @@ body {
   width: 22px;
   height: 22px;
   border: 1px solid #384685;
-  border-radius: 2px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  transition: 0.3s;
 }
 @media (max-width: 768.98px) {
   .question__form-accept::before {
     border: 1px solid #E13B3F;
   }
+}
+.question__form-accept::before {
+  border-radius: 2px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: 0.3s;
 }
 .question__form-accept::after {
   content: "";
@@ -1581,14 +1587,14 @@ body {
   padding-right: 0;
   text-align: center;
 }
-.payship__body-item {
-  padding: 0.75rem 2.0625rem;
-}
 .payship__body-item:not(:last-child) {
   border-right: 1px solid #BDBDBD;
 }
 .payship__body-item:nth-child(2) {
   text-align: center;
+}
+.payship__body-item {
+  padding: 0.75rem 2.0625rem;
 }
 .aboutus__title {
   margin-bottom: 0.9375rem;

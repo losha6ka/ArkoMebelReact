@@ -328,7 +328,6 @@ body {
 }
 .footer__item-title {
   margin-bottom: 1.875rem;
-  /* 26/20 */
 }
 .footer__item-title a {
   font-weight: 700;
@@ -338,6 +337,9 @@ body {
 }
 .footer__item-title a:hover {
   color: #DBDBDB;
+}
+.footer__item-title {
+  /* 26/20 */
 }
 .footer__item-content {
   display: flex;

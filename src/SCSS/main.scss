@@ -831,8 +831,8 @@
         padding: rem(14) rem(74);
         @include adaptiv-value(padding-top, 15, 8, 0);
         @include adaptiv-value(padding-bottom, 14, 7, 0);
-        @include adaptiv-value(padding-left, 74, 6, 0);
-        @include adaptiv-value(padding-right, 74, 6, 0);
+        @include adaptiv-value(padding-left, 54, 6, 0);
+        @include adaptiv-value(padding-right, 54, 6, 0);
         transition: 0.3s;
 
         &:hover {

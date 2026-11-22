@@ -6,7 +6,7 @@ import assurance from "../../img/benefits/assurance.svg"
 export const Benefits: FC = () => {
     return <section className="main-benefits benefits">
         <div className="benefits__container">
-            <h2 className="benefits__title page-title"><a href="https://www.google.com/">НАШИ ПРЕИМУЩЕСТВА</a></h2>
+            <h2 className="benefits__title page-title">НАШИ ПРЕИМУЩЕСТВА</h2>
             <div className="benefits__items">
                 <div className="benefits__item">
                     <div className="benefits__item-img"><img src={mapI} alt="" /></div>

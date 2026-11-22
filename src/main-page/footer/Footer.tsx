@@ -3,6 +3,7 @@ import "../../SCSS/footer.scss"
 import logoSVG from "../../img/logo/logo.svg"
 import instIcon from "../../img/social/inst.svg"
 import { HeaderMenuHOC } from "../header/HeaderMenuHOC";
+import { Link } from "react-router-dom";
 export const Footer: FC = () => {
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const handleClickMenu = (id: string) => {
@@ -17,9 +18,7 @@ export const Footer: FC = () => {
         <div className="footer__container">
             <div className="footer__main">
                 <div className="footer__logo logo">
-                    <a href="index.html">
-                        <img className="footer__logo-img logo__img" src={logoSVG} alt="" />
-                    </a>
+                    <img className="footer__logo-img logo__img" src={logoSVG} alt="" />
                     <a href="tel:3296152591" className="footer__tel-hiden">32-961-525-911</a>
                 </div>
                 <a href="tel:3296152591" className="footer__tel">32-961-525-911</a>
@@ -30,7 +29,7 @@ export const Footer: FC = () => {
                     </div>
                     <div className="footer__info-item">
                         <div className="footer__info-title">Адрес:</div>
-                        <a href="https://www.google.com/" className="footer__info-content">Чернодар,
+                        <a href="https://www.googlemaps.com/" className="footer__info-content">Чернодар,
                             ул. Киевская 144 корп. - 1</a>
                     </div>
                     <div className="footer__info-item">
@@ -47,132 +46,132 @@ export const Footer: FC = () => {
             </div>
             <div className="footer__navigation">
                 <div className="footer__item">
-                    <div className="footer__item-title"><a href="kitchen.html">Кухни</a></div>
+                    <div className="footer__item-title"><Link to="/kitchen">Кухни</Link></div>
                     <ul className="footer__item-content">
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Модульные кухни</a>
+                            <Link to="/kitchen">Модульные кухни</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Готовые комплекты</a>
+                            <Link to="/kitchen">Готовые комплекты</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Маленькие кухни</a>
+                            <Link to="/kitchen">Маленькие кухни</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Угловые кухни</a>
+                            <Link to="/kitchen">Угловые кухни</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Кухонные уголки</a>
+                            <Link to="/kitchen">Кухонные уголки</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Столы кухонные</a>
+                            <Link to="/kitchen">Столы кухонные</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Стулья для кухни</a>
+                            <Link to="/kitchen">Стулья для кухни</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Комплектующие</a>
+                            <Link to="/kitchen">Комплектующие</Link>
                         </li>
                     </ul>
                 </div>
                 <div className="footer__item">
-                    <div className="footer__item-title"><a href="kitchen.html">Гостинные</a></div>
+                    <div className="footer__item-title"><Link to="/kitchen">Гостинные</Link></div>
                     <ul className="footer__item-content">
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Модульные
-                            </a>
+                            <Link to="/kitchen">Модульные
+                            </Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Журнальные столы</a>
+                            <Link to="/kitchen">Журнальные столы</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Полки</a>
+                            <Link to="/kitchen">Полки</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Тумбы под ТВ</a>
+                            <Link to="/kitchen">Тумбы под ТВ</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Шкафы</a>
+                            <Link to="/kitchen">Шкафы</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Стеллажи</a>
+                            <Link to="/kitchen">Стеллажи</Link>
                         </li>
                     </ul>
                 </div>
                 <div className="footer__item">
-                    <div className="footer__item-title"><a href="kitchen.html">Спальни</a></div>
+                    <div className="footer__item-title"><Link to="/kitchen">Спальни</Link></div>
                     <ul className="footer__item-content">
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Кровати</a>
+                            <Link to="/kitchen">Кровати</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Матрацы</a>
+                            <Link to="/kitchen">Матрацы</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Шкафы</a>
+                            <Link to="/kitchen">Шкафы</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Комоды</a>
+                            <Link to="/kitchen">Комоды</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Столы туалетные</a>
+                            <Link to="/kitchen">Столы туалетные</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Тумбы прикроватные</a>
+                            <Link to="/kitchen">Тумбы прикроватные</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Зеркала</a>
+                            <Link to="/kitchen">Зеркала</Link>
                         </li>
                     </ul>
                 </div>
                 <div className="footer__item">
-                    <div className="footer__item-title"><a href="kitchen.html">Диваны</a></div>
+                    <div className="footer__item-title"><Link to="/kitchen">Диваны</Link></div>
                     <ul className="footer__item-content">
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Прямые</a>
+                            <Link to="/kitchen">Прямые</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Угловые</a>
+                            <Link to="/kitchen">Угловые</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">На металлокаркасе</a>
+                            <Link to="/kitchen">На металлокаркасе</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Кресла</a>
+                            <Link to="/kitchen">Кресла</Link>
                         </li>
                     </ul>
                 </div>
                 <div className="footer__item">
-                    <div className="footer__item-title"><a href="kitchen.html">Детские</a></div>
+                    <div className="footer__item-title"><Link to="/kitchen">Детские</Link></div>
                     <ul className="footer__item-content">
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Кровати</a>
+                            <Link to="/kitchen">Кровати</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Полки</a>
+                            <Link to="/kitchen">Полки</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Столы</a>
+                            <Link to="/kitchen">Столы</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Тумбы</a>
+                            <Link to="/kitchen">Тумбы</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Шкафы</a>
+                            <Link to="/kitchen">Шкафы</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Комоды</a>
+                            <Link to="/kitchen">Комоды</Link>
                         </li>
                     </ul>
                 </div>
                 <div className="footer__item">
-                    <div className="footer__item-title"><a href="kitchen.html">Прихожие</a></div>
+                    <div className="footer__item-title"><Link to="/kitchen">Прихожие</Link></div>
                     <ul className="footer__item-content">
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Модульные</a>
+                            <Link to="/kitchen">Модульные</Link>
                         </li>
                         <li className="footer__item-list">
-                            <a href="https://www.google.com/" className="footer__item-link">Обувницы</a>
+                            <Link to="/kitchen">Обувницы</Link>
                         </li>
                     </ul>
                 </div>

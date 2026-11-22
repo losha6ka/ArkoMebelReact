@@ -22,7 +22,7 @@ export const PopularProduct: FC = () => {
 
     return <section className="main-popular popular product">
         <div className="popular__container product__container">
-            <h2 className="popular__title product__title page-title"><a href="https://www.google.com/">ПОПУЛЯРНЫЕ ТОВАРЫ</a></h2>
+            <h2 className="popular__title product__title page-title">ПОПУЛЯРНЫЕ ТОВАРЫ</h2>
             <div className="popular__items product__items">
                 {cards && isLoading === false ? cards.slice(0, loadingCard).map((card: any) => (
                     <ProductCard

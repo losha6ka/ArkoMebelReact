@@ -12,7 +12,7 @@ import { Link } from "react-router-dom";
 export const Cataloge: FC = () => {
     return <section className="main-cataloge cataloge">
         <div className="cataloge__container">
-            <h2 className="cataloge__title page-title"><a href="cataloge.html">КАТАЛОГ</a> </h2>
+            <h2 className="cataloge__title page-title">КАТАЛОГ</h2>
             <div className="cataloge__items">
                 <Link to={"/kitchen"} className="cataloge__item">
                     <div className="cataloge__category">КУХНИ</div>

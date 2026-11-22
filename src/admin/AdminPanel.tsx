@@ -43,12 +43,14 @@ export type ProductType = {
     table?: ModuleOrTable[];
     sizes?: { width?: string; height?: string; depth?: string };
     characteristics?: Record<string, string>;
-    material?: Record<string, string>;
     delivery?: DeliveryOption[];
     description?: string[];
     hit?: boolean;
     productstar?: number;
-    image?: string
+    image?: string;
+    materials?: string[];
+    styles?: string[];
+    colorFilter?: string[];
 };
 
 const productsCollection = collection(db, "products");
@@ -63,12 +65,14 @@ const emptyProduct = (): ProductType => ({
     table: [],
     sizes: { width: "", height: "", depth: "" },
     characteristics: {},
-    material: {},
     delivery: [],
     description: [],
     hit: false,
     productstar: 0,
     image: "",
+    materials: [],
+    styles: [],
+    colorFilter: [],
 });
 
 // --- Helpers for price formatting ---
@@ -271,7 +275,10 @@ export const AdminPanel: React.FC = () => {
             images: Array.isArray(color.images) ? color.images : [] // защита
         };
 
+        clone.colorFilter = clone.product?.colors ? Object.keys(clone.product.colors) : [];
+
         if (key !== oldKey) delete clone.product?.colors?.[oldKey];
+
 
         setEditing(clone);
     };
@@ -550,6 +557,14 @@ export const AdminPanel: React.FC = () => {
                             <label className="field">
                                 <span>Скидка</span>
                                 <input value={editing.discount} onChange={(e) => setEditing({ ...editing, discount: e.target.value })} />
+                            </label>
+                            <label className="field">
+                                <span>Материал</span>
+                                <input value={editing.materials} onChange={(e) => setEditing({ ...editing, materials: [e.target.value] })} />
+                            </label>
+                            <label className="field">
+                                <span>Стиль</span>
+                                <input value={editing.styles} onChange={(e) => setEditing({ ...editing, styles: [e.target.value] })} />
                             </label>
 
                             <label className="field">

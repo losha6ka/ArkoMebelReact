@@ -13,12 +13,12 @@ const Cart: React.FC = () => {
     const cartItems = useSelector((state: RootState) => state.cart.items);
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate()
-    const parsePrice = (priceString: any): number => {
-        return parseInt(priceString.replace(/\s|грн\.?/gi, ''), 10);
-    };
+    // const parsePrice = (priceString: any): number => {
+    //     return parseInt(priceString.replace(/\s|грн\.?/gi, ''), 10);
+    // };
 
     const total = cartItems.reduce((sum, item) => {
-        const price = parsePrice(item.price);
+        const price = item.price;
         return sum + price * item.quantity;
     }, 0);
 

@@ -6,7 +6,7 @@ interface KitchenProductProps { kitchen: any }
 
 export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
     const [filtered, setFiltered] = useState([]);
-    const [allColors, setAllColors] = useState<{ code: string; name: string }[]>([]);
+    const [allColors, setAllColors] = useState<string[]>([]);
     const [allStyles, setAllStyles] = useState<string[]>([]);
     const [allMaterial, setAllMaterial] = useState<string[]>([]);
     const [sortOrder, setSortOrder] = useState<"popular" | "dearer" | "cheaper">("popular");
@@ -18,49 +18,73 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
     const [activeAsideFilter, setActiveAsideFilter] = useState<boolean>(false)
     const totalPages = Math.ceil(filtered.length / 6);
 
-    useEffect(() => {
-        if (kitchen) {
-            applyFilters({
-                minPrice: priceFilter.min,
-                maxPrice: priceFilter.max,
-                sort: sortOrder
-            });
-        }
-        if (kitchen && kitchen.length > 0) {
-            const uniqueColors = new Map<string, string>(); // hex -> name
-            const uniqueStyle = new Set<string>()
-            const uniqueMaterial = new Set<string>()
-            kitchen.forEach((item: any) => {
-                const colorObj = item.product?.color;
-                const styleStr = item.style;
-                const materialStr = item.material;
-                if (colorObj) {
-                    Object.entries(colorObj).forEach(([code, value]: any) => {
-                        uniqueColors.set(code, value.name);
-                    });
-                }
-                if (styleStr) {
-                    uniqueStyle.add(styleStr)
-                }
-                if (materialStr) {
-                    uniqueMaterial.add(materialStr)
-                }
-            });
+    // useEffect(() => {
+    //     if (!kitchen) return;
 
-            const colorArray = Array.from(uniqueColors.entries()).map(
-                ([code, name]) => ({ code, name })
-            );
-            const styleArray = Array.from(uniqueStyle)
-            const materialArray = Array.from(uniqueMaterial)
-            setAllStyles(styleArray)
-            setAllColors(colorArray);
-            setAllMaterial(materialArray);
-        }
+    //     const uniqueColors = new Set<string>();
+    //     const uniqueStyle = new Set<string>();
+    //     const uniqueMaterial = new Set<string>();
+
+    //     kitchen.forEach((item: any) => {
+    //         const colors = item.product?.filter?.color || [];
+    //         const styles = item.product?.filter?.style || [];
+    //         const materials = item.product?.filter?.material || [];
+
+
+    //         colors.forEach((color: string) => uniqueColors.add(color));
+    //         styles.forEach((style: string) => uniqueStyle.add(style));
+    //         materials.forEach((material: string) => uniqueMaterial.add(material));
+    //     });
+    //     console.log("colors", uniqueColors)
+    //     console.log("styles", uniqueStyle)
+    //     console.log("materials", uniqueMaterial)
+    //     setAllColors(Array.from(uniqueColors));
+    //     setAllStyles(Array.from(uniqueStyle));
+    //     setAllMaterial(Array.from(uniqueMaterial));
+
+    // }, [kitchen]);
+    useEffect(() => {
+        if (!kitchen) return;
+
+        const uniqueColors = new Set<string>();
+        const uniqueStyle = new Set<string>();
+        const uniqueMaterial = new Set<string>();
+
+        kitchen.forEach((item: any) => {
+
+            // COLOR
+            const colors = item.product?.colorFilter || [];
+
+            // STYLE
+            const styles = item.styles || [];
+
+            // MATERIAL
+            const materials = item.materials || [];
+
+            colors.forEach((color: string) => uniqueColors.add(color));
+            styles.forEach((style: string) => uniqueStyle.add(style));
+            materials.forEach((material: string) => uniqueMaterial.add(material));
+        });
+
+        setAllColors(Array.from(uniqueColors));
+        setAllStyles(Array.from(uniqueStyle));
+        setAllMaterial(Array.from(uniqueMaterial));
+
     }, [kitchen]);
 
+    useEffect(() => {
+        applyFilters({
+            minPrice: priceFilter.min,
+            maxPrice: priceFilter.max,
+            sort: sortOrder
+        });
+    }, [sortOrder, priceFilter, sortOrder]);
+
     const applyFilters = ({
-        minPrice = priceFilter.min, maxPrice = priceFilter.max,
-        sort = sortOrder, color = filterColor,
+        minPrice = priceFilter.min,
+        maxPrice = priceFilter.max,
+        sort = sortOrder,
+        color = filterColor,
         style = filterStyle,
         material = filterMaterial
     }: {
@@ -69,41 +93,67 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
         sort?: "popular" | "dearer" | "cheaper";
         color?: string[];
         style?: string[];
-        material?: string[]
+        material?: string[];
     }) => {
+
         let result: any = [...kitchen];
 
-        // ФИЛЬТРАЦИЯ по цене
-        result = result.filter((product: any) => product.price >= minPrice && product.price <= maxPrice);
+        // ФИЛЬТРАЦИЯ ПО ЦЕНЕ
+        result = result.filter((product: any) => {
+            const price = Number(
+                String(product.price).replace(/[^\d.,]/g, "").replace(",", ".")
+            );
 
-        // ФИЛЬТРАЦИЯ по цвету
-        if (color && color.length > 0) {
-            result = result.filter((product: any) =>
-                product.product?.color &&
-                Object.keys(product.product.color).some((colorCode) => color.includes(colorCode))
-            );
+            return price >= minPrice && price <= maxPrice;
+        });
+
+        // ФИЛЬТРАЦИЯ ПО ЦВЕТУ
+        if (color.length > 0) {
+            result = result.filter((item: any) => {
+                const colors = item.product?.filter?.color || [];
+
+                return colors.some((value: string) => color.includes(value));
+            });
         }
-        if (style && style.length > 0) {
-            result = result.filter((product: any) =>
-                product?.style && style.includes(product.style)
-            );
+
+        // ФИЛЬТРАЦИЯ ПО СТИЛЮ
+        if (style.length > 0) {
+            result = result.filter((item: any) => {
+                const styles =
+                    item.product?.filter?.style ||
+                    item.styles ||
+                    [];
+
+                return styles.some((value: string) => style.includes(value));
+            });
         }
-        if (material && material.length > 0) {
-            result = result.filter((product: any) =>
-                product?.material && material.includes(product.material)
-            );
+
+        // ФИЛЬТРАЦИЯ ПО МАТЕРИАЛУ
+        if (material.length > 0) {
+            result = result.filter((item: any) => {
+                const materials =
+                    item.product?.filter?.material ||
+                    item.materials ||
+                    [];
+
+                return materials.some((value: string) => material.includes(value));
+            });
         }
+
         // СОРТИРОВКА
         if (sort === "cheaper") {
-            result.sort((a: any, b: any) => a.price - b.price);
+            result.sort((a: any, b: any) => Number(a.price) - Number(b.price));
         } else if (sort === "dearer") {
-            result.sort((a: any, b: any) => b.price - a.price);
+            result.sort((a: any, b: any) => Number(b.price) - Number(a.price));
         } else if (sort === "popular") {
-            result.sort((a: any, b: any) => b.tag === "popular" ? -1 : 1);
+            result.sort((a: any, b: any) =>
+                Number(b.tag === "popular") - Number(a.tag === "popular")
+            );
         }
 
         setFiltered(result);
     };
+
     const handlePageChange = (newPage: number) => {
         setCurrentPage(newPage);
     };

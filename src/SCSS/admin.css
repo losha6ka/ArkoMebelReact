@@ -1,0 +1,394 @@
+.admin-panel {
+  padding: 18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #222;
+}
+.admin-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.admin-panel__header h1 {
+  font-size: 20px;
+  margin: 0;
+}
+.admin-panel__header .admin-panel__controls {
+  display: flex;
+  gap: 8px;
+}
+.admin-panel .btn {
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.admin-panel .btn--muted {
+  background: #fff;
+  color: #444;
+  border-color: #e6e6e6;
+}
+.admin-panel .btn--danger {
+  background: #ffebeb;
+  color: #a00;
+  border-color: #f2c6c6;
+}
+.admin-panel .btn--small {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+.admin-panel .btn--primary {
+  background: #2f6bff;
+  color: #fff;
+  border-color: #265ee6;
+}
+.admin-panel__grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 18px;
+}
+.admin-panel__list {
+  background: #fff;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  max-height: 78vh;
+  overflow: auto;
+}
+.admin-panel__card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #f1f1f1;
+}
+.admin-panel__card:last-child {
+  border-bottom: none;
+}
+.admin-panel .admin-panel__thumb {
+  min-width: 86px;
+  min-height: 86px;
+  width: 86px;
+  height: 86px;
+  background: #fafafa;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+.admin-panel .admin-panel__thumb img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.admin-panel .admin-panel__thumb .placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 12px;
+  height: 100%;
+}
+.admin-panel .admin-panel__meta {
+  flex: 1;
+}
+.admin-panel .admin-panel__meta .admin-panel__name {
+  font-weight: 700;
+}
+.admin-panel .admin-panel__meta .admin-panel__price {
+  color: #666;
+  margin-top: 6px;
+}
+.admin-panel .admin-panel__actions {
+  display: flex;
+  gap: 6px;
+}
+.admin-panel__editor {
+  background: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  min-height: 60vh;
+  overflow: auto;
+}
+.admin-panel .field {
+  display: block;
+  margin-bottom: 12px;
+}
+.admin-panel .field span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+.admin-panel .field input, .admin-panel .field textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #e6e6e6;
+  background: #fafafa;
+}
+.admin-panel .field input:focus, .admin-panel .field textarea:focus {
+  outline: none;
+  border-color: #cbd5ff;
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.06);
+}
+.admin-panel .field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.admin-panel .two-cols {
+  display: flex;
+  gap: 10px;
+}
+.admin-panel .two-cols input {
+  flex: 1;
+}
+.admin-panel .section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #f1f1f1;
+}
+.admin-panel .section .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.admin-panel .section .colors {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-panel .section .color-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.admin-panel .section .color-sample {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.admin-panel .section .color-code {
+  width: 88px;
+}
+.admin-panel .section .color-name {
+  flex: 1;
+}
+.admin-panel .section .color-images {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.admin-panel .section .color-images .color-image {
+  position: relative;
+}
+.admin-panel .section .color-images .color-image img {
+  width: 64px;
+  height: 48px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+.admin-panel .section .color-images .color-image .btn--small {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+}
+.admin-panel .line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.admin-panel .line input, .admin-panel .line textarea {
+  flex: 1;
+}
+.admin-panel .mini-img {
+  width: 80px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.admin-panel .press-enter {
+  position: fixed;
+  bottom: 20px;
+  left: 45%;
+  z-index: 222;
+  background-color: rgba(47, 107, 255, 0.9);
+  border-radius: 10px;
+  padding: 20px;
+  color: white;
+}
+.admin-panel .preview img {
+  width: 120px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+.admin-panel .editor-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.admin-panel .progress-line {
+  color: #666;
+  font-size: 13px;
+}
+.admin-panel .editor-empty {
+  color: #777;
+  font-size: 14px;
+  padding: 20px;
+  text-align: center;
+}
+.admin-panel .admin-panel__loading, .admin-panel .admin-panel__error {
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.admin-panel {
+  /* --- NEW STYLES FOR ADDED UI --- */
+}
+.admin-panel .list-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.admin-panel .list-controls .search {
+  flex: 1;
+}
+.admin-panel .list-controls .pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-panel .search {
+  padding: 8px 10px;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  background: #fff;
+  width: 100%;
+}
+.admin-panel .search::-moz-placeholder {
+  color: #bbb;
+}
+.admin-panel .search::placeholder {
+  color: #bbb;
+}
+.admin-panel .pagination-controls select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #e6e6e6;
+  background: #fafafa;
+}
+.admin-panel .pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #f5f5f5;
+  margin-top: 8px;
+}
+.admin-panel .pager .btn[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.admin-panel {
+  /* Live preview inside editor */
+}
+.admin-panel .live-preview {
+  margin-bottom: 12px;
+}
+.admin-panel .live-preview h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #333;
+}
+.admin-panel .live-preview .preview-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #f1f1f1;
+  background: #fafafa;
+}
+.admin-panel .live-preview .preview-card .thumb {
+  width: 96px;
+  height: 72px;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.admin-panel .live-preview .preview-card .thumb img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.admin-panel .live-preview .preview-card .thumb .placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+}
+.admin-panel .live-preview .preview-card .meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.admin-panel .live-preview .preview-card .meta .name {
+  font-weight: 700;
+}
+.admin-panel .live-preview .preview-card .meta .price {
+  color: #2f6bff;
+  font-weight: 700;
+}
+.admin-panel {
+  /* Color suggestions buttons */
+}
+.admin-panel .color-suggest {
+  border: 1px solid #e6e6e6;
+  padding: 6px;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-panel .color-suggest span {
+  display: inline-block;
+  border-radius: 4px;
+}
+.admin-panel {
+  /* Make color inputs a bit tighter */
+}
+.admin-panel input[type=color] {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.admin-panel {
+  /* Small responsive tweaks */
+}
+@media (max-width: 880px) {
+  .admin-panel__grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-panel .admin-panel__list {
+    max-height: 40vh;
+  }
+}/*# sourceMappingURL=admin.css.map */
