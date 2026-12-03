@@ -50,7 +50,7 @@ export type ProductType = {
     image?: string;
     materials?: string[];
     styles?: string[];
-    colorFilter?: string[];
+    colorsFilters?: string[];
 };
 
 const productsCollection = collection(db, "products");
@@ -72,7 +72,7 @@ const emptyProduct = (): ProductType => ({
     image: "",
     materials: [],
     styles: [],
-    colorFilter: [],
+    colorsFilters: [],
 });
 
 // --- Helpers for price formatting ---
@@ -106,6 +106,8 @@ export const AdminPanel: React.FC = () => {
 
     const [localColors, setLocalColors] = useState<Record<string, any>>({});
 
+    const suggestedColors = ["#ffffff", "#000000", "#f4f4f4", "#e6e6e6", "#c0c0c0", "#ff0000", "#00ff00", "#0000ff", "#f5deb3", "#8b4513"];
+
     const fetchProducts = async () => {
         setLoading(true);
         setError(null);
@@ -127,6 +129,7 @@ export const AdminPanel: React.FC = () => {
     useEffect(() => {
         fetchProducts();
     }, []);
+
 
     useEffect(() => {
         setPage(1); // reset page when query changes
@@ -203,6 +206,7 @@ export const AdminPanel: React.FC = () => {
             updater(clone[id]);
             return clone;
         });
+
     };
     const mergeLocalToEditing = () => {
         setEditing(prev => {
@@ -275,10 +279,9 @@ export const AdminPanel: React.FC = () => {
             images: Array.isArray(color.images) ? color.images : [] // защита
         };
 
-        clone.colorFilter = clone.product?.colors ? Object.keys(clone.product.colors) : [];
+
 
         if (key !== oldKey) delete clone.product?.colors?.[oldKey];
-
 
         setEditing(clone);
     };
@@ -451,7 +454,6 @@ export const AdminPanel: React.FC = () => {
     };
 
     // palette of popular colors
-    const suggestedColors = ["#ffffff", "#000000", "#f4f4f4", "#e6e6e6", "#c0c0c0", "#ff0000", "#00ff00", "#0000ff", "#f5deb3", "#8b4513"];
 
     return (
         <div className="admin-panel">

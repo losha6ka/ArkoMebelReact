@@ -18,31 +18,7 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
     const [activeAsideFilter, setActiveAsideFilter] = useState<boolean>(false)
     const totalPages = Math.ceil(filtered.length / 6);
 
-    // useEffect(() => {
-    //     if (!kitchen) return;
 
-    //     const uniqueColors = new Set<string>();
-    //     const uniqueStyle = new Set<string>();
-    //     const uniqueMaterial = new Set<string>();
-
-    //     kitchen.forEach((item: any) => {
-    //         const colors = item.product?.filter?.color || [];
-    //         const styles = item.product?.filter?.style || [];
-    //         const materials = item.product?.filter?.material || [];
-
-
-    //         colors.forEach((color: string) => uniqueColors.add(color));
-    //         styles.forEach((style: string) => uniqueStyle.add(style));
-    //         materials.forEach((material: string) => uniqueMaterial.add(material));
-    //     });
-    //     console.log("colors", uniqueColors)
-    //     console.log("styles", uniqueStyle)
-    //     console.log("materials", uniqueMaterial)
-    //     setAllColors(Array.from(uniqueColors));
-    //     setAllStyles(Array.from(uniqueStyle));
-    //     setAllMaterial(Array.from(uniqueMaterial));
-
-    // }, [kitchen]);
     useEffect(() => {
         if (!kitchen) return;
 
@@ -53,7 +29,7 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
         kitchen.forEach((item: any) => {
 
             // COLOR
-            const colors = item.product?.colorFilter || [];
+            const colors = item.colorsFilters || [];
 
             // STYLE
             const styles = item.styles || [];
@@ -71,6 +47,8 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
         setAllMaterial(Array.from(uniqueMaterial));
 
     }, [kitchen]);
+
+
 
     useEffect(() => {
         applyFilters({
@@ -110,20 +88,14 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
         // ФИЛЬТРАЦИЯ ПО ЦВЕТУ
         if (color.length > 0) {
             result = result.filter((item: any) => {
-                const colors = item.product?.filter?.color || [];
-
+                const colors = item.product?.colors?.map((c: any) => c.hex) || [];
                 return colors.some((value: string) => color.includes(value));
             });
         }
-
         // ФИЛЬТРАЦИЯ ПО СТИЛЮ
         if (style.length > 0) {
             result = result.filter((item: any) => {
-                const styles =
-                    item.product?.filter?.style ||
-                    item.styles ||
-                    [];
-
+                const styles = item.styles || [];
                 return styles.some((value: string) => style.includes(value));
             });
         }
@@ -131,11 +103,7 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
         // ФИЛЬТРАЦИЯ ПО МАТЕРИАЛУ
         if (material.length > 0) {
             result = result.filter((item: any) => {
-                const materials =
-                    item.product?.filter?.material ||
-                    item.materials ||
-                    [];
-
+                const materials = item.materials || [];
                 return materials.some((value: string) => material.includes(value));
             });
         }

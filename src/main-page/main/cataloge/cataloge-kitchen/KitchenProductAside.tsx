@@ -84,6 +84,7 @@ export const KitchenProductAside: FC<KitchenProductAsideProps> = ({
         );
     };
 
+
     return <aside className={activeAsideFilter ? "kitchen__aside aside-kitchen active" : "kitchen__aside aside-kitchen"}>
         <form onSubmit={handleSubmit} onReset={handleReset} action="#">
             <div className="aside-kitchen__body">
@@ -119,12 +120,12 @@ export const KitchenProductAside: FC<KitchenProductAsideProps> = ({
                 <div className="aside-kitchen__colors">
                     <h4 className="aside-kitchen__title">Цвет фасадов</h4>
                     {/* ДОБАВИТЬ В FIREBASE ФИЛЬТРАЦИЮ ПО ВСЕМ ЦВЕТАМ, СТИЛЮ, МАТЕРИАЛУ */}
-                    {allColors.map(({ code, name }: any) => {
-                        const isActive = filterColor.includes(code);
+                    {allColors?.map((color: string) => {
+                        const isActive = filterColor.includes(color);
                         return (
                             <div
-                                key={code}
-                                onClick={() => toggleColor(code)}
+                                key={color}
+                                onClick={() => toggleColor(color)}
                                 className="aside-kitchen__color-checkbox"
                             >
                                 <input
@@ -135,9 +136,10 @@ export const KitchenProductAside: FC<KitchenProductAsideProps> = ({
                                 />
                                 <label
                                     className={isActive ? "aside-kitchen__color-label active" : "aside-kitchen__color-label"}
-                                    style={{ backgroundColor: code }}>
+                                    style={{ backgroundColor: color }}>
                                 </label>
-                                <span className={isActive ? "aside-kitchen__color-text active" : "aside-kitchen__color-text"}>{name}</span>
+
+                                {/* <span className={isActive ? "aside-kitchen__color-text active" : "aside-kitchen__color-text"}>{name}</span> */}
                             </div>
                         );
                     })}
