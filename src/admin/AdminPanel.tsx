@@ -30,6 +30,16 @@ type DeliveryOption = {
     price: string;
 };
 
+type ProductColor = {
+    id: string;
+    hex: string;
+    name?: string;
+    images: string[];
+    thumbnail: string;
+};
+
+type ProductColors = Record<string, ProductColor> | ProductColor[];
+
 export type ProductType = {
     id?: string;
     name: string;
@@ -37,7 +47,7 @@ export type ProductType = {
     oldPrice?: string;
     discount?: string;
     product?: {
-        colors?: Record<string, { name?: string; images: string[]; hex: string; id: string; thumbnail: string }>;
+        colors?: ProductColors;
     };
     module?: ModuleOrTable[];
     table?: ModuleOrTable[];
@@ -52,6 +62,18 @@ export type ProductType = {
     styles?: string[];
     colorsFilters?: string[];
 };
+
+type ColorEntry = readonly [string, ProductColor];
+
+function withColors(item: ProductType, entries: readonly ColorEntry[]): ProductType {
+    const values = entries.map(([, color]) => color);
+    const colors = Array.isArray(item.product?.colors) ? values : Object.fromEntries(entries);
+    return {
+        ...item,
+        product: { ...item.product, colors },
+        colorsFilters: Array.from(new Set(values.map(color => color.hex))),
+    };
+}
 
 const productsCollection = collection(db, "products");
 
@@ -82,7 +104,7 @@ const formatPrice = (raw?: string | number | null) => {
     if (!s) return "";
     // insert space as thousand separator
     const withSpaces = s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    return `${withSpaces} грн.`;
+    return withSpaces;
 };
 
 const stripPrice = (val?: string) => {
@@ -103,8 +125,6 @@ export const AdminPanel: React.FC = () => {
     const [pageSize, setPageSize] = useState(10);
 
     const [pressEnter, setPressEnter] = useState<boolean>(false)
-
-    const [localColors, setLocalColors] = useState<Record<string, any>>({});
 
     const suggestedColors = ["#ffffff", "#000000", "#f4f4f4", "#e6e6e6", "#c0c0c0", "#ff0000", "#00ff00", "#0000ff", "#f5deb3", "#8b4513"];
 
@@ -158,7 +178,19 @@ export const AdminPanel: React.FC = () => {
     };
     const deepClone = (v: any) => JSON.parse(JSON.stringify(v ?? {}));
 
-    const handleEdit = (p: ProductType) => setEditing(JSON.parse(JSON.stringify(p)));
+    const handleEdit = (item: ProductType) => {
+        const draft: ProductType = deepClone(item);
+        const source = draft.product?.colors ?? {};
+        const entries = Object.entries<ProductColor>(source).map(([key, color]) => {
+            const hex = color.hex || (/^#[0-9a-f]{6}$/i.test(key) ? key : "#cccccc");
+            const images = (color.images ?? []).filter(url => typeof url === "string" && url.trim());
+            return [key, {
+                ...color, id: color.id || crypto.randomUUID(), hex, images,
+                thumbnail: color.thumbnail || images[0] || ""
+            }] as const;
+        });
+        setEditing(withColors(draft, entries));
+    };
 
     const handleCancelEdit = () => setEditing(null);
 
@@ -196,142 +228,35 @@ export const AdminPanel: React.FC = () => {
         }
     };
 
-    // ---- НОВОЕ: работа с URL картинок (без storage) ----
-    const updateLocalColor = (id: string, updater: (c: any) => void) => {
-        setLocalColors(prev => {
-            const clone = structuredClone(prev);
-            if (!clone[id]) {
-                clone[id] = { id, name: "", hex: "#ccc", images: [], thumbnail: "" };
-            }
-            updater(clone[id]);
-            return clone;
-        });
+    const editColors = (change: (entries: ColorEntry[]) => ColorEntry[]) => {
+        setEditing(prev => prev && withColors(prev, change(Object.entries(prev.product?.colors ?? {}))));
+    };
 
-    };
-    const mergeLocalToEditing = () => {
-        setEditing(prev => {
-            if (!prev) return prev;
-            const clone = structuredClone(prev);
-            clone.product = clone.product || {};
-            clone.product.colors = structuredClone(localColors);
-            return clone;
-        });
-    };
-    const createLocalColor = (hex = "#cccccc") => {
+    const addColor = (selected?: string) => {
         const id = crypto.randomUUID();
-
-        setLocalColors(prev => ({
-            ...prev,
-            [id]: {
-                id,
-                hex,
-                name: "Новый цвет",
-                thumbnail: "",
-                images: []
+        editColors(entries => {
+            const used = new Set(entries.map(([, color]) => color.hex.toLowerCase()));
+            let hex = selected ?? ["#cccccc", ...suggestedColors].find(code => !used.has(code));
+            if (!hex) {
+                let value = 0;
+                while (used.has("#" + value.toString(16).padStart(6, "0"))) value++;
+                hex = "#" + value.toString(16).padStart(6, "0");
             }
+            if (used.has(hex)) return entries;
+            return [...entries, [hex, { id, hex, name: "Новый цвет", images: [], thumbnail: "" }]];
+        });
+    };
+
+    const updateColor = (id: string, change: (color: ProductColor) => ProductColor) => {
+        editColors(entries => entries.map(([key, color]) => {
+            if (color.id !== id) return [key, color];
+            const next = change(color);
+            if (next.hex !== color.hex && entries.some(([, other]) =>
+                other.id !== id && other.hex.toLowerCase() === next.hex.toLowerCase()
+            )) return [key, color];
+            return [key.toLowerCase() === color.hex.toLowerCase() ? next.hex : key, next];
         }));
     };
-
-    const addColor = (code = "#cccccc") => {
-        if (!editing) return;
-
-        const clone = JSON.parse(JSON.stringify(editing));
-        clone.product = clone.product || { colors: {} };
-
-        // создаём уникальный ключ
-        let key = code;
-        let i = 1;
-        while (clone.product.colors?.[key]) {
-            key = `${code}${i++}`;
-        }
-
-        clone.product.colors[key] = {
-            name: "Новый цвет",
-            images: []
-        };
-
-        setEditing(clone);
-    };
-
-    const changeColorKey = (oldKey: string, newKey: string) => {
-        if (!editing) return;
-        if (!newKey || !newKey.trim()) return;
-
-        const clone = JSON.parse(JSON.stringify(editing));
-
-        clone.product = clone.product || { colors: {} };
-
-        const color = clone.product.colors?.[oldKey];
-        if (!color) return;
-
-        // если новый ключ пустой — не меняем
-        if (!newKey.trim()) return;
-
-        // проверяем уникальность
-        let key = newKey;
-        let i = 1;
-        while (clone.product.colors?.[key] && key !== oldKey) {
-            key = `${newKey}${i++}`;
-        }
-
-        clone.product.colors[key] = {
-            ...color,
-            images: Array.isArray(color.images) ? color.images : [] // защита
-        };
-
-
-
-        if (key !== oldKey) delete clone.product?.colors?.[oldKey];
-
-        setEditing(clone);
-    };
-
-    const removeColor = (code: string) => {
-        if (!editing) return;
-
-        const clone = JSON.parse(JSON.stringify(editing));
-
-        if (!clone.product?.colors?.[code]) return;
-
-        delete clone.product.colors[code];
-
-        setEditing(clone);
-    };
-
-    const addColorImageByUrl = (code: string, url: string) => {
-        setEditing(prev => {
-            if (!prev) return prev;
-            const clone = deepClone(prev);
-            clone.product = clone.product || {};
-            clone.product.colors = clone.product.colors || {};
-            if (!clone.product.colors[code]) clone.product.colors[code] = { name: "Без имени", images: [] };
-            if (!Array.isArray(clone.product.colors[code].images)) clone.product.colors[code].images = [];
-            clone.product.colors[code].images.push(url);
-            return clone;
-        });
-    };
-
-
-    const removeColorImage = (code: string, idx: number) => {
-        if (!editing) return;
-
-        const clone = JSON.parse(JSON.stringify(editing));
-
-        const color = clone.product?.colors?.[code];
-        if (!color) return;
-
-        if (!Array.isArray(color.images)) {
-            color.images = [];
-            return; // нечего удалять
-        }
-
-        if (idx < 0 || idx >= color.images.length) return;
-
-        color.images.splice(idx, 1);
-
-        setEditing(clone);
-    };
-
 
     const addModule = (target: "module" | "table") => {
         setEditing(prev => {
@@ -591,127 +516,57 @@ export const AdminPanel: React.FC = () => {
                                 <div className="section-header">
                                     <h3>Цвета (colors)</h3>
                                     <div style={{ display: "flex", gap: 8 }}>
-                                        <button className="btn" onClick={() => createLocalColor()}>Добавить цвет</button>
+                                        <button className="btn" onClick={() => addColor()}>Добавить цвет</button>
                                         {suggestedColors.map((c) => (
-                                            <button key={c} title={c} className="color-suggest" onClick={() => createLocalColor(c)}>
+                                            <button key={c} title={c} className="color-suggest" onClick={() => addColor(c)}>
                                                 <span style={{ background: c, width: 20, height: 20, display: "inline-block", border: "1px solid #000" }} />
                                             </button>
                                         ))}
                                     </div>
                                 </div>
                                 <div className="colors">
-                                    {editing.product && Object.entries(editing.product.colors || {}).map(([code, cd]) => (
-                                        <div className="color-row" key={code}>
-                                            <input type="color" value={code.startsWith("#") ? code : "#cccccc"} onChange={(e) => changeColorKey(code, e.target.value)} />
-                                            <input className="color-code" value={code} readOnly />
-                                            <input
-                                                className="color-name"
-                                                value={cd.name}
-                                                onChange={(e) => {
-                                                    const clone = JSON.parse(JSON.stringify(editing));
-                                                    // гарантируем, что colors существует
-                                                    if (!clone.product.colors) { clone.product.colors = {}; }
-                                                    // гарантируем, что цвет существует
-                                                    if (!clone.product.colors[code]) {
-                                                        clone.product.colors[code] = { name: "", images: [] };
-                                                    }
-                                                    clone.product.colors[code].name = e.target.value;
-                                                    setEditing(clone);
-                                                }}
-                                            />
+                                    {Object.values<ProductColor>(editing.product?.colors ?? {}).map(color => (
+                                        <div className="color-row" key={color.id}>
+                                            <input type="color" value={color.hex} onChange={e => {
+                                                const hex = e.currentTarget.value;
+                                                updateColor(color.id, current => ({ ...current, hex }));
+                                            }} />
+                                            <input className="color-code" value={color.hex} readOnly />
+                                            <input className="color-name" value={color.name ?? ""} onChange={e => {
+                                                const name = e.currentTarget.value;
+                                                updateColor(color.id, current => ({ ...current, name }));
+                                            }} />
                                             <div className="color-images">
-                                                {cd.images?.map((img: string, idx: number) => (
+                                                {color.images.map((img, idx) => (
                                                     <div key={idx} className="color-image">
                                                         <img src={img} alt="" />
-                                                        <button onClick={() => removeColorImage(code, idx)} className="btn btn--small">✖</button>
+                                                        <button type="button" className="btn btn--small" onClick={() =>
+                                                            updateColor(color.id, current => {
+                                                                const images = current.images.filter((_, i) => i !== idx);
+                                                                const thumbnail = current.thumbnail === img ? images[0] || "" : current.thumbnail;
+                                                                return { ...current, images, thumbnail };
+                                                            })
+                                                        }>✖</button>
                                                     </div>
                                                 ))}
-
-                                                <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                                                    <input onFocus={() => setPressEnter(true)} onBlur={() => setPressEnter(false)} placeholder="https://..." onKeyDown={(e) => {
-                                                        if (e.key === "Enter") {
-                                                            const input = e.target as HTMLInputElement;
-                                                            const url = input.value.trim();
-                                                            if (url) { addColorImageByUrl(code, url); input.value = ""; }
-                                                        }
+                                                <input placeholder="https://..." onFocus={() => setPressEnter(true)}
+                                                    onBlur={() => setPressEnter(false)} onKeyDown={e => {
+                                                        if (e.key !== "Enter") return;
+                                                        e.preventDefault();
+                                                        const url = e.currentTarget.value.trim();
+                                                        if (!url) return;
+                                                        e.currentTarget.value = "";
+                                                        updateColor(color.id, current => ({
+                                                            ...current, images: [...current.images, url],
+                                                            thumbnail: current.thumbnail || url,
+                                                        }));
                                                     }} />
-                                                </div>
                                             </div>
-                                            <button className="btn btn--danger" onClick={() => removeColor(code)}>Удалить цвет</button>
+                                            <button type="button" className="btn btn--danger" onClick={() =>
+                                                editColors(entries => entries.filter(([, entry]) => entry.id !== color.id))
+                                            }>Удалить цвет</button>
                                         </div>
                                     ))}
-                                    <div className="colors">
-                                        {Object.entries(localColors).map(([id, color]) => (
-                                            <div key={id} className="color-row">
-
-                                                {/* HEX Color Picker */}
-                                                <input
-                                                    type="color"
-                                                    value={color.hex || "#cccccc"}
-                                                    onChange={(e) =>
-                                                        updateLocalColor(id, (c) => (c.hex = e.target.value))
-                                                    }
-                                                />
-
-                                                <input className="color-code" value={color.hex} readOnly />
-
-                                                {/* NAME */}
-                                                <input
-                                                    className="color-name"
-                                                    value={color.name || ""}
-                                                    onChange={(e) =>
-                                                        updateLocalColor(id, (c) => (c.name = e.target.value))
-                                                    }
-                                                />
-
-                                                {/* IMAGES */}
-                                                <div className="color-images">
-                                                    {color.images.map((img: any, idx: any) => (
-                                                        <div key={idx} className="color-image">
-                                                            <img src={img} alt="img" />
-                                                            <button
-                                                                className="btn btn--small"
-                                                                onClick={() => updateLocalColor(id, (c) => c.images.splice(idx, 1))}    >
-                                                                ✖
-                                                            </button>
-                                                        </div>
-                                                    ))}
-
-                                                    {/* Добавление Image URL (без изменения editing!) */}
-                                                    <input
-                                                        onBlur={() => {
-                                                            setPressEnter(false)
-                                                            mergeLocalToEditing()
-                                                        }}
-                                                        onFocus={() => setPressEnter(true)}
-                                                        placeholder="https://..."
-                                                        onKeyDown={(e) => {
-                                                            if (e.key === "Enter") {
-                                                                const url = e.currentTarget.value.trim();
-                                                                if (url) {
-                                                                    updateLocalColor(id, (c) => c.images.push(url));
-                                                                    e.currentTarget.value = "";
-                                                                }
-                                                            }
-                                                        }}
-                                                    />
-                                                </div>
-
-                                                <button
-                                                    className="btn btn--danger"
-                                                    onClick={() => {
-                                                        setLocalColors(prev => {
-                                                            const clone = structuredClone(prev);
-                                                            delete clone[id];
-                                                            return clone;
-                                                        });
-                                                    }}
-                                                >
-                                                    Удалить цвет
-                                                </button>
-                                            </div>
-                                        ))}
-                                    </div>
                                 </div>
                             </div>
                             <div className="section">

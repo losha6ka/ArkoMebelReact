@@ -80,10 +80,10 @@ export const MainProductCard: FC<MainProductCardProps> = ({
     const [thumbsSwiper, setThumbsSwiper] = useState<SwiperClass | null>(null);
     const [activeCharact, setActiveCharact] = useState(false);
     const mainSwiperRef = useRef<SwiperClass | null>(null);
-
+    const colors = Object.values(product?.colors ?? {});
     const activeColor =
-        product?.colors?.find((c) => c.hex === activeColorState) ||
-        product?.colors?.[0];
+        colors?.find((c) => c.hex === activeColorState) ||
+        colors?.[0];
     const imagesForColor = activeColor?.images || [];
     const thumbnailForColor = activeColor?.thumbnail || "";
 
@@ -257,7 +257,7 @@ export const MainProductCard: FC<MainProductCardProps> = ({
                                 watchSlidesProgress={true}
                                 className="product-card-body__slider-colors"
                             >
-                                {product?.colors?.map((c, index) => (
+                                {colors?.map((c, index) => (
                                     <SwiperSlide
                                         key={index}
                                         className="product-card-body__slide-color"

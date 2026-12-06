@@ -56,6 +56,9 @@ const ProductCard: React.FC<ProductCardProps> = ({
     useEffect(() => {
         swiperRef.current?.slideTo(activeColorIndex);
     }, [activeColorIndex]);
+
+    const colors = Object.values(product?.colors ?? {});
+
     return (
         <div className={horizontal ? "popular__item product__item action__slide-item" : "popular__item product__item"}>
             <div className="popular__action product__action">
@@ -84,7 +87,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
                     }}
                     className="swiper popular__slider product__slider"
                 >
-                    {product?.colors?.map((colorData: any, index: number) => (
+                    {colors?.map((colorData: any, index: number) => (
                         <SwiperSlide key={index} className="popular__slide product__slide">
                             <Link to={`/product/${id}`}>
                                 <img src={colorData.images[0] || previewImage} alt={`Product color ${colorData.name}`} />
@@ -103,7 +106,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
                     <Link to={`/product/${id}`}>{name}</Link>
                 </div>
                 <div className="popular__pagination-color product__pagination-color">
-                    {product?.colors?.map((c: any, index: number) => (
+                    {colors?.map((c: any, index: number) => (
                         <span
                             onClick={() => handleNewColor(index)}
                             style={{

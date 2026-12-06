@@ -18,9 +18,11 @@ const Cart: React.FC = () => {
     // };
 
     const total = cartItems.reduce((sum, item) => {
-        const price = item.price;
+        const price = Number(String(item.price).replace(/\s|грн\.?/gi, ""));
         return sum + price * item.quantity;
     }, 0);
+
+    const formattedTotal = total.toLocaleString("uk-UA");
 
     useEffect(() => {
         if (uid && cartItems.length > 0) {
@@ -94,7 +96,7 @@ const Cart: React.FC = () => {
                                             </button>
                                         </div>
 
-                                        <span className="cart__item-price">{item.price} грн</span>
+                                        <span className="cart__item-price">{Number(String(item.price).replace(/\s|грн\.?/gi, ""))} грн</span>
 
                                         <button className="cart__remove-btn" onClick={() => handleRemove(item.id)}>
                                             ✖
@@ -103,7 +105,7 @@ const Cart: React.FC = () => {
                                 ))}
                             </ul>
                             <div className="cart__summary">
-                                <p className="cart__total">Итого: <strong>{total} грн</strong></p>
+                                <p className="cart__total">Итого: <strong>{formattedTotal} грн</strong></p>
                                 <div className="cart__buttons">
                                     <button className="cart__btn cart__btn--clear" onClick={handleClear}>
                                         Очистить корзину
