@@ -51,7 +51,7 @@ const Auth: FC = () => {
 
             // Сохраняем никнейм в Firestore
             await setDoc(doc(db, "users", user.uid), { uid: user.uid, email: user.email, name, createdAt: new Date() })
-            dispatch(setUser({ uid: user.uid, email: user.email!, name, phone: "" }))
+            dispatch(setUser({ uid: user.uid, email: user.email!, name, phone: "", city: "" }))
             setIsRegister(false)
         } catch (error: any) {
             setError(`Registration error: ${error.message}`)

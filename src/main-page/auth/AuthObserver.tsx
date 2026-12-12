@@ -22,7 +22,7 @@ const AuthObserver = () => {
                 const userDoc = await getDoc(doc(db, "users", user.uid));
                 const data = userDoc.exists() ? userDoc.data() : {};
 
-                dispatch(setUser({ uid: user.uid, email: user.email!, name: data.name, phone: data.phone }));
+                dispatch(setUser({ uid: user.uid, email: user.email!, name: data.name, phone: data.phone, city: data.city }));
                 dispatch(fetchCartFromFirestore(user.uid));
                 dispatch(fetchWishlistFromFirestore(user.uid));
             } else {

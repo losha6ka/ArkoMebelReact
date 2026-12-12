@@ -38,7 +38,7 @@ export const ChangeName: React.FC<Props> = ({ onClose }) => {
                 },
                 { merge: true }
             );
-            dispatch(setUser({ uid: uid, email: email!, name: newName, phone }))
+            dispatch(setUser({ uid: uid, email: email!, name: newName, phone, city: "" }));
             setMessage("Имя успешно обновлено");
             setTimeout(() => {
                 onClose();

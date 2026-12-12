@@ -61,7 +61,7 @@ export const ProfileOrders: FC = () => {
                                                 </a>
                                                 <a href={item.link} className="orders__item-name">{item.name}</a>
                                                 <div className="orders__item-quantity">{item.quantity} шт</div>
-                                                <div className="orders__item-cost">{item.price}</div>
+                                                <div className="orders__item-cost">{item.price} грн.</div>
                                             </div>
                                         ))}
                                     </div>

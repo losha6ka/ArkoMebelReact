@@ -11,6 +11,7 @@ import {
     QueryDocumentSnapshot,
 } from "firebase/firestore";
 import { db } from "../firebase/firebase";
+// @ts-ignore: SCSS modules are handled by the bundler; their type declarations are not present in this project.
 import "../SCSS/admin.scss";
 import { LoadProductMOCK } from "../Addproduct";
 

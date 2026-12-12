@@ -303,31 +303,31 @@ export const MainProductCard: FC<MainProductCardProps> = ({
                                     </div>
                                     <div className="product-card-body__features-item">
                                         <div className="product-card-body__features-category">Материал фасада:</div>
-                                        <div className="product-card-body__features-info">{material.facade}</div>
+                                        <div className="product-card-body__features-info">{material?.facade}</div>
                                     </div>
                                     <div className="product-card-body__features-item">
                                         <div className="product-card-body__features-category">Материал корпуса:</div>
-                                        <div className="product-card-body__features-info">{material.hull}</div>
+                                        <div className="product-card-body__features-info">{material?.hull}</div>
                                     </div>
                                     <div className="product-card-body__features-item">
                                         <div className="product-card-body__features-category">Направляющие:</div>
-                                        <div className="product-card-body__features-info">{material.guides}</div>
+                                        <div className="product-card-body__features-info">{material?.guides}</div>
                                     </div>
                                     <div className="product-card-body__features-item">
                                         <div className="product-card-body__features-category">Столешница:</div>
-                                        <div className="product-card-body__features-info">{material.tabletop}</div>
+                                        <div className="product-card-body__features-info">{material?.tabletop}</div>
                                     </div>
                                     <div className="product-card-body__features-item">
                                         <div className="product-card-body__features-category">Стекло:</div>
-                                        <div className="product-card-body__features-info">{material.glass}</div>
+                                        <div className="product-card-body__features-info">{material?.glass}</div>
                                     </div>
                                     <div className="product-card-body__features-item">
                                         <div className="product-card-body__features-category">Фурнитура:</div>
-                                        <div className="product-card-body__features-info">{material.fittings}</div>
+                                        <div className="product-card-body__features-info">{material?.fittings}</div>
                                     </div>
                                     <div className="product-card-body__features-item">
                                         <div className="product-card-body__features-category">Ручки:</div>
-                                        <div className="product-card-body__features-info">{material.knobs}</div>
+                                        <div className="product-card-body__features-info">{material?.knobs}</div>
                                     </div>
                                 </div>
                             )}

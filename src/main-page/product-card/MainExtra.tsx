@@ -93,8 +93,8 @@ export const MainExtra: FC<MainExtraProps> = ({
                                         </div>
                                         <div className="product__name">{m.name}</div>
                                         <div className="product__cost">
-                                            <span className="product__cost-trought">{m.oldPrice}</span>
-                                            {m.price}
+                                            {m.oldPrice && <span className="product__cost-trought">{`${m.oldPrice} грн`}</span>}
+                                            {`${m?.price} грн`}
                                         </div>
                                         <div className="product__actions">
                                             <button
@@ -148,8 +148,8 @@ export const MainExtra: FC<MainExtraProps> = ({
                                             </div>
                                             <div className="product__name">{t.name}</div>
                                             <div className="product__cost">
-                                                <span className="product__cost-trought">{t.oldPrice}</span>
-                                                {t.price}
+                                                {t.oldPrice && <span className="product__cost-trought">{`${t.oldPrice} грн`}</span>}
+                                                {`${t.price} грн`}
                                             </div>
                                             <div className="product__actions">
                                                 <button

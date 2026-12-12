@@ -47,7 +47,7 @@ export const ChangePhone: React.FC<Props> = ({ onClose }) => {
                 { uid, email, name, phone: '+380' + phone },
                 { merge: true }
             );
-            dispatch(setUser({ uid: uid, email: email!, name, phone }))
+            dispatch(setUser({ uid: uid, email: email!, name, phone, city: "" }));
             setMessage('Телефон успешно обновлен');
             setTimeout(() => onClose(), 1000);
         } catch (err) {

@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../redux/store";
 
 export const useAuth = () => {
-    const { email, uid, name, phone } = useSelector((state: RootState) => state.auth);
+    const { email, uid, name, phone, city } = useSelector((state: RootState) => state.auth);
 
     return {
         isAuth: !!uid,
@@ -10,5 +10,6 @@ export const useAuth = () => {
         uid,
         name,
         phone,
+        city,
     };
 };

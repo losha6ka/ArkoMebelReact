@@ -27,7 +27,7 @@ export const ProfileLayout: FC<ProfileLayoutProps> = ({ title, children }) => {
     const handleLogout = async () => {
         try {
             await signOut(auth);
-            dispatch(setUser({ uid: "", email: "", name: "", phone: "" }));
+            dispatch(setUser({ uid: "", email: "", name: "", phone: "", city: "" }));
             navigate("/auth");
         } catch (error) {
             console.error("Ошибка при выходе:", error);

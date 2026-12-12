@@ -9,14 +9,35 @@ import cartSVG from "../../img/icons/cart.svg"
 import { Link } from "react-router-dom";
 import { HeaderMenuHOC } from "./HeaderMenuHOC";
 import HeaderSearch from "./HeaderSearch";
+import { getAuth } from "firebase/auth";
+import { doc, updateDoc } from "firebase/firestore";
+import { db } from "../../firebase/firebase";
+import { useAuth } from "../../hooks/authHook";
 interface HeaderContainerProps {
     name: string,
     logged: boolean
 }
 export const HeaderContainer: FC<HeaderContainerProps> = ({ name, logged }) => {
+    const auth = getAuth();
+    const { city } = useAuth();
+
     const [activeBurger, setActiveBurger] = useState<boolean>(false)
     const [headerFixed, setHeaderFixed] = useState<boolean>(false)
     const [activeSection, setActiveSection] = useState<string | null>(null);
+    const allCity = (["Kiev", "Odessa", "Kharkov", "Lviv"]);
+    const [activeCity, setActiveCity] = useState<string | null>("");
+    const changeCity = async (city: string) => {
+        const user = auth.currentUser;
+        if (!user) return;
+        try {
+            await updateDoc(doc(db, "users", user.uid), { city });
+            setActiveCity(city);
+            console.log("City updated successfully:", city);
+        } catch (error) {
+            console.error("Ошибка при изменении города:", error);
+        }
+    }
+
     const handleClickMenu = (id: string) => {
         setActiveSection(prev => (prev === id ? null : id));
     };
@@ -25,6 +46,14 @@ export const HeaderContainer: FC<HeaderContainerProps> = ({ name, logged }) => {
             setActiveSection(null);
         }
     };
+
+    useEffect(() => {
+        console.log("Current user:", city);
+        if (city !== "" || city !== null) {
+            setActiveCity(city);
+        }
+    }, []);
+
     useEffect(() => {
         if (activeBurger) {
             // блокируем скролл всего body
@@ -64,11 +93,10 @@ export const HeaderContainer: FC<HeaderContainerProps> = ({ name, logged }) => {
                 </div>
                 <div className="top-header__location">
                     <img src={locationSVG} alt="" />
-                    <select className="top-header__city" name="" id="YourCity">
-                        <option className="top-header__city" value="Kiev">Kiev</option>
-                        <option className="top-header__city" value="Kiev">Kiev</option>
-                        <option className="top-header__city" value="Kiev">Kiev</option>
-                        <option className="top-header__city" value="Kiev">Kiev</option>
+                    <select className="top-header__city" name="" id="YourCity" onChange={(e) => changeCity(e.target.value)} value={activeCity || ""}>
+                        {allCity.map((c: string) => (
+                            <option className="top-header__city" key={c} value={c}>{c}</option>
+                        ))}
                     </select>
                 </div>
                 <div className="top-header__number">
