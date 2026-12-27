@@ -57,7 +57,9 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
             sort: sortOrder
         });
     }, [sortOrder, priceFilter, sortOrder]);
-
+    const parsePrice = (price: string | number): number => {
+        return Number(String(price).replace(/\s|грн\.?/gi, "").replace(",", "."));
+    };
     const applyFilters = ({
         minPrice = priceFilter.min,
         maxPrice = priceFilter.max,
@@ -77,10 +79,9 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
         let result: any = [...kitchen];
 
         // ФИЛЬТРАЦИЯ ПО ЦЕНЕ
+        // ФИЛЬТРАЦИЯ ПО ЦЕНЕ
         result = result.filter((product: any) => {
-            const price = Number(
-                String(product.price).replace(/[^\d.,]/g, "").replace(",", ".")
-            );
+            const price = parsePrice(product.price);
 
             return price >= minPrice && price <= maxPrice;
         });
@@ -110,16 +111,21 @@ export const KitchenProduct: FC<KitchenProductProps> = ({ kitchen }) => {
 
         // СОРТИРОВКА
         if (sort === "cheaper") {
-            result.sort((a: any, b: any) => Number(a.price) - Number(b.price));
+            result.sort((a: any, b: any) =>
+                parsePrice(a.price) - parsePrice(b.price)
+            );
         } else if (sort === "dearer") {
-            result.sort((a: any, b: any) => Number(b.price) - Number(a.price));
+            result.sort((a: any, b: any) =>
+                parsePrice(b.price) - parsePrice(a.price)
+            );
         } else if (sort === "popular") {
             result.sort((a: any, b: any) =>
-                Number(b.tag === "popular") - Number(a.tag === "popular")
+                Number(!!b.hit) - Number(!!a.hit)
             );
         }
 
         setFiltered(result);
+        setCurrentPage(1);
     };
 
     const handlePageChange = (newPage: number) => {

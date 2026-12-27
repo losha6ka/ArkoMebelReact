@@ -110,13 +110,20 @@ const CheckoutForm: React.FC = () => {
             alert("Вы должны согласиться с обработкой данных.");
             return;
         }
-        if (uid) {
-            dispatch(placeOrder(uid));
-            dispatch(clearCart());
-            dispatch(saveCartToFirestore(uid));
+        if (!uid) {
+            alert("Вы должны быть авторизованы для оформления заказа.");
+            return;
         }
-        // await api.submitOrder(orderData);
-        navigate("/thank-you", { state: { email } });
+        let orderId: string | null = null;
+        try {
+            orderId = await dispatch(placeOrder(uid))
+        } catch {
+            alert("Ошибка при оформлении заказа. Попробуйте позже.");
+            return;
+        }
+        dispatch(clearCart());
+        await dispatch(saveCartToFirestore(uid))
+        navigate("/thank-you", { state: { email: cartEmail, orderId } });
     };
     const handleLiqPayPayment = async (e: React.FormEvent) => {
         e.preventDefault()

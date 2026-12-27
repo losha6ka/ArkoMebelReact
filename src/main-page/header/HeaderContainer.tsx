@@ -26,7 +26,7 @@ export const HeaderContainer: FC<HeaderContainerProps> = ({ name, logged }) => {
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const allCity = (["Kiev", "Odessa", "Kharkov", "Lviv"]);
     const [activeCity, setActiveCity] = useState<string | null>("");
-    
+
     const changeCity = async (city: string) => {
         const user = auth.currentUser;
         if (!user) return;
@@ -49,7 +49,6 @@ export const HeaderContainer: FC<HeaderContainerProps> = ({ name, logged }) => {
     };
 
     useEffect(() => {
-        console.log("Current user:", city);
         if (city !== "" || city !== null) {
             setActiveCity(city);
         }
